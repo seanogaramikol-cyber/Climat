@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#173f35"><title>Climat & biodiversité — Questionnaire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#173f35;--green:#2d7157;--mint:#eaf3ec;--ink:#20332c;--muted:#718078;--line:#e3ebe5;--paper:#fbfcfa}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 "DM Sans",sans-serif}
+.hero{background:linear-gradient(120deg,#102f28,#326e50);color:white;padding:55px 22px 76px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff30;border-radius:50%;right:-120px;top:-180px;box-shadow:0 0 0 35px #ffffff0b,0 0 0 75px #ffffff08}
+.hero-inner,.wrap{max-width:850px;margin:auto;position:relative;z-index:1}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:11px;font-weight:700;color:#d4e9d2}
+h1{font:800 clamp(34px,6vw,56px)/1.08 Manrope,sans-serif;letter-spacing:-.04em;margin:18px 0 16px;max-width:700px}.hero p{color:#e0eee4;max-width:620px;margin:0}.hero-meta{display:flex;gap:20px;flex-wrap:wrap;margin-top:26px;color:#d4e9d2;font-size:13px}
+.wrap{padding:0 20px 60px;margin-top:-34px}.panel{background:white;border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 55px #19372814;padding:clamp(22px,5vw,42px)}
+.intro{display:flex;gap:14px;align-items:flex-start;margin-bottom:28px}.leaf{width:44px;height:44px;border-radius:14px;background:var(--mint);display:grid;place-items:center;font-size:22px;flex:none}
+h2{font:700 21px Manrope,sans-serif;margin:0 0 5px;color:var(--forest)}.sub{font-size:14px;color:var(--muted);margin:0}
+.progress-row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:700;margin:22px 0 9px}.track{height:7px;background:#edf2ed;border-radius:20px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#4d956e,#a8c98f);transition:width .25s}
+.question{padding:23px 0;border-top:1px solid var(--line)}.qtop{display:flex;gap:14px;align-items:flex-start}.num{width:32px;height:32px;border-radius:11px;background:var(--mint);color:var(--green);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+label{display:block;font-weight:700;color:#29463a;font-size:16px;padding-top:3px}textarea{width:calc(100% - 46px);min-height:112px;resize:vertical;border:1px solid #dce6de;border-radius:13px;padding:14px 15px;font:14px "DM Sans",sans-serif;color:var(--ink);outline:none;margin:15px 0 0 46px;background:#fcfdfb}
+textarea:focus{border-color:#6a9d7c;box-shadow:0 0 0 3px #5291691f;background:white}textarea::placeholder{color:#a0aaa3}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}.note{font-size:12px;color:var(--muted);max-width:410px}
+button{border:0;border-radius:12px;padding:14px 22px;background:var(--forest);color:white;font:700 14px "DM Sans",sans-serif;cursor:pointer}button:hover{background:#245b48}button:disabled{opacity:.55;cursor:wait}
+.success{display:none;text-align:center;padding:35px 15px}.success .check{font-size:42px}.success p{color:var(--muted);max-width:480px;margin:10px auto 22px}footer{text-align:center;color:#849188;font-size:12px;padding:22px}
+@media(max-width:560px){.hero{padding:42px 20px 62px}.hero p{font-size:14px}.wrap{padding:0 12px 40px}.panel{border-radius:17px;padding:22px 17px}.question{padding:19px 0}textarea{margin-left:0;width:100%;min-height:115px}.qtop{gap:10px}label{font-size:15px}.actions button{width:100%}.note{max-width:none}}
+</style></head><body>
+<header class="hero"><div class="hero-inner"><div class="eyebrow">🌿 Enquête · Climat & vivant</div><h1>Le réchauffement climatique et la biodiversité</h1><p>Votre avis nous intéresse. Répondez à ces cinq questions pour partager vos observations et vos idées sur les effets du changement climatique sur la nature.</p><div class="hero-meta"><span>✦ 5 questions ouvertes</span><span>◷ Environ 4 à 6 minutes</span><span>✓ Participation libre</span></div></div></header>
+<main class="wrap"><section class="panel">
+<div class="intro"><div class="leaf">🍃</div><div><h2>Partagez votre point de vue</h2><p class="sub">Il n’y a pas de bonne ou de mauvaise réponse. Exprimez-vous avec vos propres mots.</p></div></div>
+<div class="progress-row"><span>Votre progression</span><span id="progressText">0 / 5 réponses</span></div><div class="track"><div class="fill" id="progressFill"></div></div>
+<form id="survey"><div id="questions"></div><div class="actions"><p class="note">Les réponses seront regroupées pour réaliser des statistiques dans le cadre d’un travail scolaire. Évitez d’indiquer des informations personnelles.</p><button id="submitBtn" type="submit">Envoyer mes réponses →</button></div></form>
+<div class="success" id="success"><div class="check">🌱</div><h2>Merci pour votre participation !</h2><p>Vos réponses ont bien été transmises. Elles contribueront à notre étude sur le climat et la biodiversité.</p><button type="button" onclick="location.reload()">Retour à l’accueil</button></div>
+</section><footer>Questionnaire pédagogique · Climat & biodiversité</footer></main>
+<script>
+const SCRIPT_URL = "COLLER_ICI_URL_APPLICATION_WEB";
+const questions = [
+"Avez-vous remarqué les effets du réchauffement climatique dans votre environnement ?",
+"Selon vous, comment le réchauffement climatique pourrait-il transformer les paysages et la végétation en France dans les prochaines années ?",
+"Quelles seraient, selon vous, les conséquences de la disparition des espèces animales sur les océans et les populations humaines ?",
+"Comment imaginez-vous l’évolution de la biodiversité dans un monde où le réchauffement climatique serait très important ?",
+"Que mettez-vous en place pour protéger les espèces animales et végétales face au réchauffement climatique ?"
+];
+const root=document.getElementById("questions");
+questions.forEach((q,i)=>{const s=document.createElement("section");s.className="question";const top=document.createElement("div");top.className="qtop";const n=document.createElement("span");n.className="num";n.textContent=String(i+1).padStart(2,"0");const l=document.createElement("label");l.htmlFor="answer"+i;l.textContent=q;const t=document.createElement("textarea");t.id="answer"+i;t.name="answer"+(i+1);t.placeholder="Écrivez votre réponse ici…";t.required=true;t.maxLength=3000;top.append(n,l);s.append(top,t);root.append(s)});
+const fields=[...document.querySelectorAll("textarea")];
+function progress(){const c=fields.filter(f=>f.value.trim()).length;document.getElementById("progressText").textContent=`${c} / 5 réponses`;document.getElementById("progressFill").style.width=`${c/5*100}%`}
+fields.forEach(f=>f.addEventListener("input",progress));
+document.getElementById("survey").addEventListener("submit",async e=>{e.preventDefault();if(SCRIPT_URL.includes("COLLER_ICI")){alert("Le site n’est pas encore relié à Google Sheets. Suivez les instructions du fichier LISEZ-MOI pour le connecter.");return}
+const b=document.getElementById("submitBtn");b.disabled=true;b.textContent="Envoi en cours…";const payload={answers:fields.map(f=>f.value.trim()),submittedAt:new Date().toISOString()};
+try{await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});document.getElementById("survey").style.display="none";document.querySelector(".intro").style.display="none";document.querySelector(".progress-row").style.display="none";document.querySelector(".track").style.display="none";document.getElementById("success").style.display="block"}
+catch(err){b.disabled=false;b.textContent="Envoyer mes réponses →";alert("L’envoi n’a pas fonctionné. Vérifiez votre connexion puis réessayez.")}});
+</script></body></html>
